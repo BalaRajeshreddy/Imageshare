@@ -1,0 +1,238 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--spacing-6);
+  padding: var(--spacing-4) 0;
+}
+
+.albumCard {
+  position: relative;
+  display: block;
+  background-color: var(--card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  transition: all var(--animation-duration-normal) ease;
+  text-decoration: none;
+  color: inherit;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.albumCard:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.albumCard:hover .cardOverlay {
+  opacity: 1;
+}
+
+.albumCard:hover .viewButton {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.previewArea {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.previewImage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0;
+  transition: opacity var(--animation-duration-normal) ease;
+}
+
+.previewImage.imageLoaded {
+  opacity: 1;
+}
+
+.hiddenImage {
+  position: absolute;
+  top: -9999px;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.imageLoading {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loadingSkeleton {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    var(--muted) 0%,
+    var(--background) 50%,
+    var(--muted) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+.imagePlaceholder {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, hsl(217, 91%, 60%) 0%, hsl(170, 75%, 40%) 100%);
+}
+
+.placeholderIcon {
+  color: rgba(255, 255, 255, 0.7);
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.1));
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.cardContent {
+  position: relative;
+  padding: var(--spacing-6);
+  z-index: 2;
+}
+
+.cardHeader {
+  margin-bottom: var(--spacing-4);
+}
+
+.albumTitle {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--card-foreground);
+  margin: 0 0 var(--spacing-2) 0;
+  line-height: 1.3;
+}
+
+.albumMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-3);
+  margin-bottom: var(--spacing-2);
+}
+
+.metaItem {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-1);
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+
+.metaItem svg {
+  flex-shrink: 0;
+}
+
+.albumDescription {
+  color: var(--muted-foreground);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  margin: 0 0 var(--spacing-4) 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cardFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: var(--spacing-3);
+  border-top: 1px solid var(--border);
+}
+
+.imageCount {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.viewButton {
+  opacity: 0;
+  transform: translateY(4px);
+  transition: all var(--animation-duration-normal) ease;
+  pointer-events: none;
+}
+
+.cardOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    135deg,
+    hsla(217, 91%, 60%, 0.05) 0%,
+    hsla(170, 75%, 40%, 0.05) 100%
+  );
+  opacity: 0;
+  transition: opacity var(--animation-duration-normal) ease;
+  z-index: 1;
+}
+
+/* Focus styles for accessibility */
+.albumCard:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-4);
+  }
+  
+  .previewArea {
+    height: 160px;
+  }
+  
+  .cardContent {
+    padding: var(--spacing-4);
+  }
+  
+  .albumTitle {
+    font-size: 1.125rem;
+  }
+  
+  .viewButton {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

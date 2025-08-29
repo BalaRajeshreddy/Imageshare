@@ -1,0 +1,51 @@
+.container {
+  padding: var(--spacing-8);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--spacing-4);
+}
+
+.imageSkeleton {
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius-md);
+}
+
+.errorContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--spacing-16);
+  height: 100%;
+}
+
+.errorIcon {
+  color: var(--error);
+  margin-bottom: var(--spacing-6);
+}
+
+.errorContainer h2 {
+  font-size: 1.5rem;
+  margin-bottom: var(--spacing-2);
+}
+
+.errorContainer p {
+  color: var(--muted-foreground);
+  margin-bottom: var(--spacing-6);
+}
+
+.errorLink {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.errorLink:hover {
+  text-decoration: underline;
+}

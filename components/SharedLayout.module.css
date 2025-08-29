@@ -1,0 +1,83 @@
+.layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--background);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-3) var(--spacing-8);
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: var(--z-nav);
+  height: 64px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  text-decoration: none;
+}
+
+.logoIcon {
+  color: var(--primary);
+}
+
+.logoText {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+}
+
+.avatarButton {
+  padding: 0;
+  border-radius: var(--radius-full);
+  height: auto;
+}
+
+.userEmail {
+  font-weight: 500;
+  color: var(--popup-foreground);
+}
+
+.userDisplayName {
+  font-size: 0.8rem;
+  color: var(--muted-foreground);
+}
+
+.menuIcon {
+  margin-right: var(--spacing-2);
+  width: 1rem;
+  height: 1rem;
+  color: var(--muted-foreground);
+}
+
+.logoutItem {
+  color: var(--error);
+}
+
+.logoutItem:hover,
+.logoutItem:focus {
+  color: var(--error-foreground);
+  background-color: var(--error);
+}
+
+.logoutItem:hover .menuIcon,
+.logoutItem:focus .menuIcon {
+  color: var(--error-foreground);
+}
+
+.mainContent {
+  flex: 1;
+}

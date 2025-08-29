@@ -1,0 +1,56 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--spacing-6);
+}
+
+.card {
+  background-color: var(--surface);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+.thumbnail {
+  aspect-ratio: 16 / 10;
+  border-radius: 0;
+}
+
+.content {
+  padding: var(--spacing-4);
+}
+
+.title {
+  height: 1.25rem;
+  width: 70%;
+  margin-bottom: var(--spacing-2);
+}
+
+.descriptionLine1 {
+  height: 0.875rem;
+  width: 90%;
+  margin-bottom: var(--spacing-1);
+}
+
+.descriptionLine2 {
+  height: 0.875rem;
+  width: 60%;
+  margin-bottom: var(--spacing-4);
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+}
+
+.avatar {
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: var(--radius-full);
+}
+
+.creatorName {
+  height: 0.875rem;
+  width: 100px;
+}
